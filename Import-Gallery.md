@@ -2,7 +2,7 @@
 
 Each thumbnail is the result of importing the corresponding Rhino `.3dm` sample via **import3DM** (FreeCAD 1.1, rhino3dm 8.32). Rendered isometric, white background. Use this to eyeball for obvious import problems.
 
-> **Known issues visible here:** `v4_DVDCase_Solid` renders blank — its 538-face trimmed solid reconstructs but sews into a *topologically invalid* solid (`Shape.isValid()==False`), the same fragile-sew root cause that makes `v5_ring` hang. Point/light/viewport-only files are legitimately blank (no renderable geometry).
+> **Known issues visible here** (tracked on the [issue tracker](https://github.com/KeithSloan/ImportExport_3DM/issues)): trimmed-edge artefacts on Camera / T-Joint / DinerMug ([#7](https://github.com/KeithSloan/ImportExport_3DM/issues/7)); wireframe/isocurve surfaces on SphericalSpiral / Speeder ([#8](https://github.com/KeithSloan/ImportExport_3DM/issues/8)); a stray wireframe box under Soccer ([#9](https://github.com/KeithSloan/ImportExport_3DM/issues/9)); `v5_ring` hangs and `v4_DVDCase_Solid` sews into an invalid solid → blank ([#10](https://github.com/KeithSloan/ImportExport_3DM/issues/10)); point files ([#4](https://github.com/KeithSloan/ImportExport_3DM/issues/4)), light/viewport files ([#5](https://github.com/KeithSloan/ImportExport_3DM/issues/5)) and V6 `my_surfaces` ([#6](https://github.com/KeithSloan/ImportExport_3DM/issues/6)) render blank. See the [[Home]] page for the full list.
 
 ## V1
 
