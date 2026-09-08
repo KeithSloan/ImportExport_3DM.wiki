@@ -18,15 +18,22 @@ FreeCAD import/export for Rhino `.3dm` files, geometry preserved as true NURBS.
 > retained in the repo but **not registered** as an import type. Completing it (Stam
 > evaluation → watertight NURBS → CAM-ready) is future work.
 
-## Known import issues
-Findings from the gallery below, tracked as GitHub issues (default **3DM** importer):
+## Import quality
 
-- [#4](https://github.com/KeithSloan/ImportExport_3DM/issues/4) — Point objects import but render blank (points / point-cloud / point-with-user-data files)
-- [#5](https://github.com/KeithSloan/ImportExport_3DM/issues/5) — Lights and named viewports import blank (spot_light, viewports — non-geometric)
-- [#6](https://github.com/KeithSloan/ImportExport_3DM/issues/6) — V6 `my_surfaces` renders blank (V2/V3 render fine)
-- [#7](https://github.com/KeithSloan/ImportExport_3DM/issues/7) — Trimmed surfaces show spiky untrimmed-edge artefacts (Camera, T-Joint, DinerMug)
-- [#8](https://github.com/KeithSloan/ImportExport_3DM/issues/8) — Some surfaces import as wireframe / isocurves (SphericalSpiral, Speeder LHS)
-- [#9](https://github.com/KeithSloan/ImportExport_3DM/issues/9) — Stray wireframe box beneath model (Soccer)
-- [#10](https://github.com/KeithSloan/ImportExport_3DM/issues/10) — `v5_ring` import hangs; `v4_DVDCase_Solid` sews into an invalid solid (blank). Shared fragile `Part.Shell` sew; the trim importer handles both.
+The gallery below reflects **import3DM 0.5.0** (2026-09-08), which resolves the
+previously tracked issues [#4](https://github.com/KeithSloan/ImportExport_3DM/issues/4)
+… [#10](https://github.com/KeithSloan/ImportExport_3DM/issues/10):
 
-The **3DM Trimmed via trim3dm** importer avoids the trim/sew issues (#7, #10) — see [[Trimmed Surfaces|Trimmed-Surfaces]].
+- **#4 Points** — Rhino `Point` / `PointCloud` import as visible `Points::Feature`s.
+- **#5 Lights & named views** — light objects are skipped with an informative Report View message; the spot-light samples' 20×20 target surface imports normally.
+- **#6 Empty files** — `V6/my_surfaces` contains no geometry (header-only file); the gallery shows a "No geometry to import" thumbnail and the Report View explains.
+- **#7 Trim edges** — invalid faces are dropped and untrimmed-fallback faces larger than ~3× their trim wire are rejected; layer-hidden construction objects no longer render.
+- **#8 Wireframe** — Speeder LHS / SphericalSpiral stripes are genuine Rhino curves and surfaces, imported faithfully.
+- **#9 Soccer stray box** — objects on invisible Rhino layers are hidden (`ImportRespectLayerVisibility`).
+- **#10 Sew hang** — OCCT `Part.Shell` sewing is capped by `ImportSewFaceLimit` (default 8); larger Breps import as a valid compound, so `v5_ring` / `v4_DVDCase_Solid` no longer hang or go invalid.
+
+Thumbnails that read "No geometry to import" are files whose only content is
+non-geometric (lights/views) or empty — the Report View explains each.
+
+The **3DM Trimmed via trim3dm** importer remains the more robust path for true
+trimmed solids — see [[Trimmed Surfaces|Trimmed-Surfaces]].

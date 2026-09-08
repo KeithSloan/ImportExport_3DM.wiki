@@ -10,10 +10,10 @@ Full trimmed-Brep export awaits trim-authoring support in rhino3dm.
 
 ## Two importers, and why the trim one exists
 - **import3DM** (pure Python, rhino3dm ≥ 8.32) reads Rhino trimmed Breps via the official
-  trim-topology API and reconstructs them natively with FreeCAD `Part`. It handles the
-  large majority of files, but its native **`Part.Shell` sew is fragile on some complex
-  Rhino trimmed solids** — it can produce an *invalid* solid (`v4_DVDCase_Solid`) or
-  **hang** (`v5_ring`).
+  trim-topology API and reconstructs them natively with FreeCAD `Part`. Since 0.5.0 the
+  OCCT **`Part.Shell` sew is guarded by `ImportSewFaceLimit`** (default 8): small face
+  sets are sewn normally, while larger Breps are imported as a valid compound of their
+  faces — so `v4_DVDCase_Solid` and `v5_ring` no longer produce invalid solids or hang.
 - **import_trim_3DM** (the "3DM trimmed" import type) reads trimmed Breps through the
   **`trim3dm` C++/OpenNURBS extension**, which is more robust on exactly those complex
   trimmed solids (it imported the entire openNURBS V1–V6 set, including DVDCase and

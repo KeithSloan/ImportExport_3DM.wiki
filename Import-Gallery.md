@@ -2,7 +2,24 @@
 
 Each thumbnail is the result of importing the corresponding Rhino `.3dm` sample via **import3DM** (FreeCAD 1.1, rhino3dm 8.32). Rendered isometric, white background. Use this to eyeball for obvious import problems.
 
-> **Known issues visible here** (tracked on the [issue tracker](https://github.com/KeithSloan/ImportExport_3DM/issues)): trimmed-edge artefacts on Camera / T-Joint / DinerMug ([#7](https://github.com/KeithSloan/ImportExport_3DM/issues/7)); wireframe/isocurve surfaces on SphericalSpiral / Speeder ([#8](https://github.com/KeithSloan/ImportExport_3DM/issues/8)); a stray wireframe box under Soccer ([#9](https://github.com/KeithSloan/ImportExport_3DM/issues/9)); `v5_ring` hangs and `v4_DVDCase_Solid` sews into an invalid solid → blank ([#10](https://github.com/KeithSloan/ImportExport_3DM/issues/10)); point files ([#4](https://github.com/KeithSloan/ImportExport_3DM/issues/4)), light/viewport files ([#5](https://github.com/KeithSloan/ImportExport_3DM/issues/5)) and V6 `my_surfaces` ([#6](https://github.com/KeithSloan/ImportExport_3DM/issues/6)) render blank. See the [[Home]] page for the full list.
+> Rendered with **import3DM 0.5.0** (2026-09-08). The problems documented on the
+> earlier version of this page are fixed: point/point-cloud files render as
+> visible points ([#4](https://github.com/KeithSloan/ImportExport_3DM/issues/4));
+> objects on invisible Rhino layers are hidden, removing the Camera spiky panels,
+> the Soccer stray wireframe and other construction clutter
+> ([#7](https://github.com/KeithSloan/ImportExport_3DM/issues/7),
+> [#9](https://github.com/KeithSloan/ImportExport_3DM/issues/9)); broken faces no
+> longer import ([#8](https://github.com/KeithSloan/ImportExport_3DM/issues/8));
+> and multi-face Breps are sewn under a guarded `ImportSewFaceLimit`, so `v5_ring`
+> and `v4_DVDCase_Solid` import without hanging / invalid solids
+> ([#10](https://github.com/KeithSloan/ImportExport_3DM/issues/10)). Files that
+> legitimately contain no geometry — `my_spot_light` / `my_viewports`
+> (lights & named views only) and the empty V6 `my_surfaces` — still render
+> Light objects themselves are skipped ([#5](https://github.com/KeithSloan/ImportExport_3DM/issues/5)) — the
+> spot-light samples' 20×20 target surface does import. Files whose only content
+> is non-geometric (named-view/light-only files, and the header-only V6
+> `my_surfaces`, [#6](https://github.com/KeithSloan/ImportExport_3DM/issues/6))
+> display a "No geometry to import" thumbnail. See the [[Home]] page.
 
 ## V1
 
@@ -182,7 +199,7 @@ Each thumbnail is the result of importing the corresponding Rhino `.3dm` sample 
 </tr><tr>
 <td align="center"><img src="images/v5_teacup.png" width="220"><br><sub>v5_teacup</sub></td>
 <td align="center"><img src="images/v5_teapot.png" width="220"><br><sub>v5_teapot</sub></td>
-<td align="center"><b>v5_ring.3dm</b><br><sub>import3DM HANGS in Part.Shell — trim importer OK</sub></td>
+<td align="center"><img src="images/v5_ring.png" width="220"><br><sub>v5_ring</sub></td>
 </tr></table>
 
 ## V6
