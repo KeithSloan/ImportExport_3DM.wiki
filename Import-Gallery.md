@@ -2,7 +2,8 @@
 
 Each thumbnail is the result of importing the corresponding Rhino `.3dm` sample via **import3DM** (FreeCAD 1.1, rhino3dm 8.32). Rendered isometric, white background. Use this to eyeball for obvious import problems.
 
-> Rendered with **import3DM 0.5.0** (2026-09-08). The problems documented on the
+> Rendered with **import3DM 0.5.0** (2026-09-08). Each sample has also been
+> checked side-by-side against Serpentine3D on the [[Serpentine Gallery|Serpentine-Gallery]] page. The problems documented on the
 > earlier version of this page are fixed: point/point-cloud files render as
 > visible points ([#4](https://github.com/KeithSloan/ImportExport_3DM/issues/4));
 > objects on invisible Rhino layers are hidden, removing the Camera spiky panels,
@@ -19,7 +20,9 @@ Each thumbnail is the result of importing the corresponding Rhino `.3dm` sample 
 > spot-light samples' 20×20 target surface does import. Files whose only content
 > is non-geometric (named-view/light-only files, and the header-only V6
 > `my_surfaces`, [#6](https://github.com/KeithSloan/ImportExport_3DM/issues/6))
-> display a "No geometry to import" thumbnail. See the [[Home]] page.
+> display a "No geometry to import" thumbnail. Open-profile Rhino extrusions
+> (uncapped swept surfaces in `v5_extrusions`) now import as surfaces rather
+> than being dropped. See the [[Home]] page.
 
 ## V1
 

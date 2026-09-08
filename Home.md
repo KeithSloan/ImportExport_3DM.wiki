@@ -6,6 +6,7 @@ FreeCAD import/export for Rhino `.3dm` files, geometry preserved as true NURBS.
 - **[[Import Gallery|Import-Gallery]]** — rendered imports of the openNURBS V1–V6 sample set, for eyeballing import quality.
 - **[[Gallery Utility|Gallery-Utility]]** — the `make_3dm_gallery` macro that builds a gallery for any folder of `.3dm` files.
 - **[[Trimmed Surfaces|Trimmed-Surfaces]]** — FreeCAD's lossy trimmed-surface export and the optional `trim3dm` enhanced trim support.
+- **[[Serpentine Gallery|Serpentine-Gallery]]** — every sample import checked side-by-side against Serpentine3D (white-background comparison gallery), and which files Serpentine could not import.
 
 ## Import type
 
@@ -14,10 +15,13 @@ which imports Rhino curves, NurbsSurfaces, trimmed Breps and meshes, with SubD
 objects arriving as their smooth subdivided limit surface.
 
 When the compiled **trim3dm** C++/OpenNURBS extension is detected, `import3DM`
-automatically uses it for Brep-only files that contain trimmed Breps (complex
-solids such as `v4_TreeFrog`) — reading the real 2D trim data so nothing is
-dropped (e.g. TreeFrog keeps both eyes). Without a build, imports fall back to
-the native rhino3dm reconstruction and startup prints:
+uses it for files that contain trimmed Breps (complex solids such as
+`v4_TreeFrog`), reading the real 2D trim data so nothing is dropped (e.g.
+TreeFrog keeps both eyes). If any trimmed Brep sits on a Rhino layer the file
+keeps hidden, the native trim reconstruction is used instead so layer
+visibility is respected — a hidden construction history (Camera, HumanHead,
+Soccer tutorials) is not imported as visible geometry. Without a build,
+imports fall back to the native rhino3dm reconstruction and startup prints:
 
 `import 3DM - Trimmed Edges NOT SUPPORTED - Please build Trim3D`
 
