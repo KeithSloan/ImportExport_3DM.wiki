@@ -5,18 +5,23 @@ FreeCAD import/export for Rhino `.3dm` files, geometry preserved as true NURBS.
 ## Pages
 - **[[Import Gallery|Import-Gallery]]** — rendered imports of the openNURBS V1–V6 sample set, for eyeballing import quality.
 - **[[Gallery Utility|Gallery-Utility]]** — the `make_3dm_gallery` macro that builds a gallery for any folder of `.3dm` files.
-- **[[Trimmed Surfaces|Trimmed-Surfaces]]** — FreeCAD's lossy trimmed-surface export, and the separate `import_trim_3DM` / `trim3dm` importer.
+- **[[Trimmed Surfaces|Trimmed-Surfaces]]** — FreeCAD's lossy trimmed-surface export and the optional `trim3dm` enhanced trim support.
 
-## Import types (File → Open / Import dropdown; first is the default)
-1. **3DM** *(default)* — pure-Python `import3DM`. Native Rhino files: curves, NurbsSurfaces, trimmed Breps (official rhino3dm path). **SubD objects import as their smooth subdivided limit *surface* (mesh)** — complete and faithful — and the Rhino control-net meshes in the file are auto-hidden.
-2. **3DM Trimmed via trim3dm** — `import_trim_3DM`, backed by the `trim3dm` C++/OpenNURBS extension. Robust on complex trimmed solids and FreeCAD-exported trimmed files (see [[Trimmed Surfaces|Trimmed-Surfaces]]). The `.so` is not committed — build per platform.
+## Import type
 
-> **Experimental (not a menu option):** an exact **SubD-as-NURBS** reconstruction
-> (`importSubD.makeSubD`) emits exact bicubic B-spline limit patches for the regular
-> quad regions plus a control-net cage. It is geometrically exact where it exists but
-> **incomplete at extraordinary vertices** (holes → blocky tessellation), so it is
-> retained in the repo but **not registered** as an import type. Completing it (Stam
-> evaluation → watertight NURBS → CAM-ready) is future work.
+File → Open / Import offers a single **3DM (*.3dm)** type (`import3DM`),
+which imports Rhino curves, NurbsSurfaces, trimmed Breps and meshes, with SubD
+objects arriving as their smooth subdivided limit surface.
+
+When the compiled **trim3dm** C++/OpenNURBS extension is detected, `import3DM`
+automatically uses it for Brep-only files that contain trimmed Breps (complex
+solids such as `v4_TreeFrog`) — reading the real 2D trim data so nothing is
+dropped (e.g. TreeFrog keeps both eyes). Without a build, imports fall back to
+the native rhino3dm reconstruction and startup prints:
+
+`import 3DM - Trimmed Edges NOT SUPPORTED - Please build Trim3D`
+
+Build & placement instructions: [[Trimmed Surfaces|Trimmed-Surfaces]].
 
 ## Import quality
 
@@ -35,5 +40,6 @@ previously tracked issues [#4](https://github.com/KeithSloan/ImportExport_3DM/is
 Thumbnails that read "No geometry to import" are files whose only content is
 non-geometric (lights/views) or empty — the Report View explains each.
 
-The **3DM Trimmed via trim3dm** importer remains the more robust path for true
-trimmed solids — see [[Trimmed Surfaces|Trimmed-Surfaces]].
+The enhanced trim reader (trim3dm) is what the default importer uses for
+Brep-only trimmed files when the extension is built — see
+[[Trimmed Surfaces|Trimmed-Surfaces]].

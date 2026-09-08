@@ -8,16 +8,18 @@ NURBS curves**. The surface and its edges are both preserved and the face can be
 re-trimmed on the Rhino side, but the exported `.3dm` does **not** contain a trimmed Brep.
 Full trimmed-Brep export awaits trim-authoring support in rhino3dm.
 
-## Two importers, and why the trim one exists
-- **import3DM** (pure Python, rhino3dm ≥ 8.32) reads Rhino trimmed Breps via the official
-  trim-topology API and reconstructs them natively with FreeCAD `Part`. Since 0.5.0 the
-  OCCT **`Part.Shell` sew is guarded by `ImportSewFaceLimit`** (default 8): small face
-  sets are sewn normally, while larger Breps are imported as a valid compound of their
-  faces — so `v4_DVDCase_Solid` and `v5_ring` no longer produce invalid solids or hang.
-- **import_trim_3DM** (the "3DM trimmed" import type) reads trimmed Breps through the
-  **`trim3dm` C++/OpenNURBS extension**, which is more robust on exactly those complex
-  trimmed solids (it imported the entire openNURBS V1–V6 set, including DVDCase and
-  v5_ring, with no failures). Use it for trimmed-surface / FreeCAD-exported files.
+## One importer with optional enhanced trim support
+- **import3DM** (pure Python, rhino3dm ≥ 8.32) is the single import type. It reads
+  Rhino trimmed Breps via the official trim-topology API and reconstructs them natively
+  with FreeCAD `Part`; the OCCT **`Part.Shell` sew is guarded by `ImportSewFaceLimit`**
+  (default 8), so `v4_DVDCase_Solid` / `v5_ring` cannot produce invalid solids or hang.
+- **trim3dm** (the `trim3dm` C++/OpenNURBS extension) is used **automatically** by
+  import3DM for Brep-only files that contain trimmed Breps whenever a build is present.
+  It reads the real 2D trim data, so complex solids (the whole openNURBS V1–V6 set —
+  TreeFrog, DVDCase, v5_ring, …) import completely with no lost faces. Mixed files
+  (curves/meshes/points next to Breps) stay on the native path. Without a build the
+  native reconstruction is used and startup reports
+  `import 3DM - Trimmed Edges NOT SUPPORTED - Please build Trim3D`.
 
 ## Building the `trim3dm` extension
 The compiled extension (`trim3dm*.so` / `.pyd`) is **not committed** — it is
@@ -30,5 +32,8 @@ PYTHON=/Applications/FreeCAD_1.1.app/Contents/Resources/bin/python \
 ```
 
 Then copy the resulting `trim3dm*.so` into the installed module's `trim3dm/` folder (or
-leave it in the repo's `trim3dm/`), and the "3DM trimmed" importer becomes available. If
-the `.so` is missing, `import_trim_3DM` reports the extension is not built and does nothing.
+leave it in the repo's `trim3dm/`) and restart FreeCAD — startup will report
+`Trimmed Edges SUPPORTED`, and Brep-only trimmed files are imported with the enhanced
+reader automatically. If the `.so` is missing, startup prints
+`import 3DM - Trimmed Edges NOT SUPPORTED - Please build Trim3D` and imports use the
+native reconstruction.
