@@ -2,19 +2,15 @@
 
 Each sample Rhino `.3dm` in the openNURBS V1–V6 set is imported with
 **import3DM** (the [[Import Gallery|Import-Gallery]] thumbnails) and, on the
-same page, rendered independently by **Serpentine3D 0.9.0** so the two
-interpretations of the file can be eyeballed side by side. This is a useful
-second opinion when reviewing import fidelity: two different kernels
-(FreeCAD/OCCT vs Serpentine3D) reading the same file should agree on what is
-visible.
+same page, rendered independently by **Serpentine3D** so the two
+interpretations of the file can be eyeballed side by side. Two different
+kernels (FreeCAD/OCCT vs Serpentine3D) reading the same file should agree on
+what is visible, which makes this a useful two-way check on import fidelity.
 
-The complete interactive comparison — **138 rows**, one per sample — lives in
-the repository at
-[`serpentine_gallery/index.html`](https://github.com/KeithSloan/ImportExport_3DM/tree/Main/serpentine_gallery)
-(open the downloaded `index.html` in a browser; the two image folders sit next
-to it). **132 of 138** files were captured on the Serpentine side; the
-remaining six are listed under [Failed Serpentine imports](#failed-serpentine-imports)
-below and show a "not captured" cell.
+> **Updated for Serpentine3D 0.10.3.** The original run was made against
+> Serpentine3D 0.9.0 and is preserved at
+> [[Serpentine Gallery (0.9.0)|Serpentine-Gallery-0.9.0]]. The thumbnails
+> below are from that run, pending a full 0.10.3 re-capture.
 
 A few representative rows:
 
@@ -28,53 +24,50 @@ A few representative rows:
 <td align="center"><img src="images/Serpentine-v1_Soccer.png" width="220"><br><sub>Serpentine3D — v1_Soccer</sub></td>
 <td align="center"><img src="images/v4_TreeFrog.png" width="220"><br><sub>import3DM — v4_TreeFrog</sub></td>
 <td align="center"><img src="images/Serpentine-v4_TreeFrog.png" width="220"><br><sub>Serpentine3D — v4_TreeFrog</sub></td>
-</tr><tr>
-<td align="center"><img src="images/v5_extrusions.png" width="220"><br><sub>import3DM — v5_extrusions</sub></td>
-<td align="center"><img src="images/Serpentine-v5_extrusions.png" width="220"><br><sub>Serpentine3D — v5_extrusions</sub></td>
-<td align="center"><img src="images/v1_Flow2.png" width="220"><br><sub>import3DM — v1_Flow2</sub></td>
-<td align="center"><img src="images/Serpentine-v1_Flow2.png" width="220"><br><sub>Serpentine3D — v1_Flow2</sub></td>
 </tr></table>
 
-## Checking with Serpentine — side-by-side
+## Fixed in Serpentine3D 0.10.x
 
-For a fair comparison the two sides are made to show the **same "saved view"**:
+The 0.9.0 run found two faults, both since fixed upstream — Serpentine3D
+[issue #10](https://github.com/chisomobanzi/Serpentine3D/issues/10) (closed):
 
-- **FreeCAD / import3DM** honours Rhino layer visibility
-  (`ImportRespectLayerVisibility`): objects on invisible layers are hidden, so
-  a file that keeps its construction history hidden (the Camera build, the
-  HumanHead eye tutorials, the Soccer wireframe) imports as the finished
-  model only.
-- **Serpentine3D 0.9.0's `.3dm` importer ignores layer visibility** — every
-  layer arrives visible — so its captures hide the Rhino-invisible layers via
-  the layers RPC after import. Its viewport is captured isometric, shaded,
-  zoom-to-fit on a **white background** for a clear comparison against the
-  white FreeCAD thumbnails.
+- **Six files hung or crashed** Serpentine's `.3dm` importer — `v4_Gear`,
+  `v4_RhinoPhone`, `v4_Wheel_PG`, `v5_ring`, `v5_clip`, `v5_disk_brake`. The
+  cause was extrusion faces with a seam, walked twice so the boundary never
+  closed; the importer now uses the trim loops the file already carries
+  (0.10.2). **All six import on 0.10.3** — verified individually.
+- **"Needs a fresh start"** — a Rhino point object had no importer branch, so a
+  hidden point left a shapeless object that then poisoned every later read of
+  the scene. Fixed in 0.10.3.
 
-What the comparison has caught so far (fixed in import3DM):
+## Layer / object visibility
 
-- Hidden-layer construction surfaces no longer leak into FreeCAD imports
-  (Camera's spiky/untrimmed-looking intermediate surfaces, etc.).
-- Open-profile Rhino extrusions (uncapped swept surfaces, `v5_extrusions`)
-  now import as surfaces instead of being silently dropped.
-- The [[Import Gallery|Import-Gallery]] documents the rest.
+Serpentine3D 0.9.0 **ignored** Rhino layer visibility — every layer arrived
+visible — so the 0.9.0 captures hid the Rhino-invisible layers via the layers
+RPC after import.
 
-## Failed Serpentine imports
+**0.10.3 honours visibility**: files with hidden Rhino objects (for example
+`v4_Wheel_PG`'s inner parts) import as hidden, matching the file's saved view,
+so that post-import layer-hiding workaround is no longer needed.
 
-The following files crash or hang Serpentine3D 0.9.0's own `.3dm` importer, so
-there is no right-hand image for them in the gallery:
+## What the cross-check has caught
 
-| File | Behaviour in Serpentine3D 0.9.0 |
-|---|---|
-| `v4_Gear.3dm` | crashes / hangs the import |
-| `v4_RhinoPhone.3dm` | hangs / crashes the import |
-| `v4_Wheel_PG.3dm` | import never returns (timeout) |
-| `v5_ring.3dm` | import never returns (timeout) |
-| `v5_clip.3dm` | import hangs past a long timeout in a fresh instance (captured by an earlier run) |
-| `v5_disk_brake.3dm` | import hangs past a long timeout in a fresh instance (captured by an earlier run) |
+Running both importers against the same files has surfaced faults on **each**
+side — which is the point of the gallery:
 
-These are limitations of the Serpentine3D importer under test, not of the
-`.3dm` files — import3DM imports all six. All of them were reported upstream
-in the Serpentine3D batch-import issue draft kept in the repository at
-`tools/serp_gallery/SERPENTINE3D_ISSUE_DRAFT.md` (session-state pollution over
-long import sessions, files that hang even in a fresh instance, and the
-ignored Rhino layer visibility).
+- **Serpentine3D** — the six hanging files and the scene-poisoning point, all
+  fixed in 0.10.x (above).
+- **import3DM** — hidden-layer construction surfaces no longer leak into
+  imports; open-profile extrusions import as surfaces; and **annular (pipe)
+  extrusions now import hollow instead of filled** — an outer-plus-inner-circle
+  extrusion was being solidified into a plain cylinder (spotted on
+  `v5_extrusions`, since fixed).
+
+## The interactive gallery
+
+The complete comparison — **138 rows**, one per sample — is generated into the
+repository at
+[`serpentine_gallery/index.html`](https://github.com/KeithSloan/ImportExport_3DM/tree/Main/serpentine_gallery)
+(open the downloaded `index.html` in a browser; the two image folders sit next
+to it). The 0.9.0 run captured **132 of 138** — the six above showed a "not
+captured" cell. Regenerated against **0.10.3**, all 138 capture.
