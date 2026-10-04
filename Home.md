@@ -6,7 +6,7 @@ FreeCAD import/export for Rhino `.3dm` files, geometry preserved as true NURBS.
 - **[[Import Gallery|Import-Gallery]]** — rendered imports of the openNURBS V1–V6 sample set, for eyeballing import quality.
 - **[[Gallery Utility|Gallery-Utility]]** — the `make_3dm_gallery` macro that builds a gallery for any folder of `.3dm` files.
 - **[[Trimmed Surfaces|Trimmed-Surfaces]]** — FreeCAD's lossy trimmed-surface export and the optional `trim3dm` enhanced trim support.
-- **[[Serpentine Gallery|Serpentine-Gallery]]** — every sample import checked side-by-side against Serpentine3D (white-background comparison gallery), and which files Serpentine could not import.
+- **[[Serpentine Gallery|Serpentine-Gallery]]** — every sample import checked side-by-side against Serpentine3D (white-background comparison gallery), plus a surface-area cross-check against Serpentine3D and Rhino's own render meshes.
 
 ## Import type
 
@@ -37,6 +37,7 @@ previously tracked issues [#4](https://github.com/KeithSloan/ImportExport_3DM/is
 - **#5 Lights & named views** — light objects are skipped with an informative Report View message; the spot-light samples' 20×20 target surface imports normally.
 - **#6 Empty files** — `V6/my_surfaces` contains no geometry (header-only file); the gallery shows a "No geometry to import" thumbnail and the Report View explains.
 - **#7 Trim edges** — invalid faces are dropped and untrimmed-fallback faces larger than ~3× their trim wire are rejected; layer-hidden construction objects no longer render.
+- **Trimmed-face reconstruction (October 2026)** — correctly trimmed faces are no longer rejected for the untrimmed surface, holes are kept, and faces at seams and poles are rebuilt in (u, v); found through the [[Serpentine Gallery|Serpentine-Gallery]] surface-area cross-check, where import3DM now agrees with Rhino's stored render meshes to within about 0.5 % (one creased-surface measurement exception, DinerMug, is explained there).
 - **#8 Wireframe** — Speeder LHS / SphericalSpiral stripes are genuine Rhino curves and surfaces, imported faithfully.
 - **#9 Soccer stray box** — objects on invisible Rhino layers are hidden (`ImportRespectLayerVisibility`).
 - **#10 Sew hang** — OCCT `Part.Shell` sewing is capped by `ImportSewFaceLimit` (default 8); larger Breps import as a valid compound, so `v5_ring` / `v4_DVDCase_Solid` no longer hang or go invalid.
