@@ -95,6 +95,22 @@ correctly. Serpentine splits such faces at their creases before integrating.
 "—" means the file stores no render meshes. Where it does, both importers
 now agree with Rhino to within about 0.5 % (DinerMug apart, as above).
 
+**Full sweep, Serpentine3D 0.10.7 vs fixed import3DM (138 sample files):**
+
+| result | files |
+|---|---|
+| agree within 5 % | 91 |
+| Serpentine lower | **0** (was 17) |
+| Serpentine higher | 9 |
+| no surfaces in either | 25 |
+| surfaces only in Serpentine | 13 |
+
+Every #34 file agrees to within 0.2 %. The "higher" and "only in Serpentine"
+rows measure different things rather than faults: Serpentine's total includes
+**mesh and SubD** area, while the import3DM sweep sums only `Part::Feature`
+surfaces (SketchOnMesh, Soccer, example_file, the my_mesh, Flow3, dril and
+SubD-logo samples) — plus DinerMug's crease measurement above.
+
 The full per-file table and the sweep scripts are in the repository under
 [`tools/serp_gallery`](https://github.com/KeithSloan/ImportExport_3DM/tree/Main/tools/serp_gallery).
 
