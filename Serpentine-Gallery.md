@@ -8,10 +8,10 @@ kernels (FreeCAD/OCCT vs Serpentine3D) reading the same file should agree on
 what is visible, which makes this a useful two-way check on import fidelity.
 
 > **Updated for Serpentine3D 0.10.7** and the **import3DM trimmed-face fix**
-> (October 2026). The original run was made against Serpentine3D 0.9.0 and is
-> preserved at [[Serpentine Gallery (0.9.0)|Serpentine-Gallery-0.9.0]]. The
-> thumbnails below are still from that run, pending a full re-capture; the
-> surface-area cross-check further down is current.
+> (October 2026): all thumbnails — both sides — were re-captured with
+> Serpentine3D 0.10.7 and the fixed import3DM. The original run was made
+> against Serpentine3D 0.9.0 and is preserved at
+> [[Serpentine Gallery (0.9.0)|Serpentine-Gallery-0.9.0]].
 
 A few representative rows:
 
@@ -74,6 +74,13 @@ It turned out to be **faults on both sides**:
 Across the 91 sample files with Breps, import3DM now builds **every face**
 (none failed, none invalid), and no face falls back to an untrimmed surface
 except where the file's own trim cannot be rebuilt.
+
+The import3DM figures here were measured on its **native** trim path
+(`parse_rhino_breps`, no trim3dm build), so they can be reproduced without
+compiling anything. With trim3dm built, current import3DM gives the same totals
+(e.g. v4_Wheel_PG within 0.05 %); see the note on
+[[Trimmed Surfaces|Trimmed-Surfaces]] about an earlier trim3dm-path fault that
+did not affect this cross-check.
 
 | File | Serpentine3D 0.10.7 | import3DM (fixed) | Rhino render mesh | import3DM before fix |
 |---|---|---|---|---|
@@ -147,5 +154,5 @@ repository at
 [`serpentine_gallery/index.html`](https://github.com/KeithSloan/ImportExport_3DM/tree/Main/serpentine_gallery)
 (open the downloaded `index.html` in a browser; the two image folders sit next
 to it). The 0.9.0 run captured **132 of 138** — the six above showed a "not
-captured" cell. Regenerated against **0.10.3**, all 138 capture; a
-re-capture against 0.10.7 with the fixed import3DM is pending.
+captured" cell. Re-captured against **0.10.7** with the fixed import3DM, all
+138 capture on both sides with no errors.
